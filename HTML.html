@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SIPAPASI?</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07080b;
+      --card:#0f1720;
+      --muted:#9aa7b2;
+      --neon-a:#00e5ff;
+      --neon-b:#9b6cff;
+      --accent: linear-gradient(90deg,var(--neon-b),var(--neon-a));
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Arial;
+      background: radial-gradient(800px 400px at 10% 10%, rgba(155,108,255,0.06), transparent),
+                  radial-gradient(800px 400px at 90% 80%, rgba(0,229,255,0.04), transparent),
+                  var(--bg);
+      color:#e7eef6;
+      line-height:1.45;
+      -webkit-font-smoothing:antialiased;
+      text-align:center; /* semua teks center */
+    }
+    .container{max-width:1150px;margin:0 auto;padding:28px}
+
+    /* nav */
+    .nav{
+      display:flex;align-items:center;justify-content:center;
+      gap:20px;padding:10px 0;flex-wrap:wrap
+    }
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(120deg,var(--neon-b),var(--neon-a));
+      display:grid;place-items:center;font-weight:800;color:#071021
+    }
+    .nav-links{display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px}
+    .nav-links a:hover{color:var(--neon-a)}
+
+    /* hero */
+    .hero{
+      display:grid;grid-template-columns:1fr;gap:28px;margin-top:28px;
+      justify-items:center;text-align:center
+    }
+    .hero-left h1{
+      font-size:clamp(34px,5vw,56px);
+      line-height:1;
+      background:-webkit-linear-gradient(90deg,var(--neon-b),var(--neon-a));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      font-weight:800;margin-bottom:12px
+    }
+    .hero-left p{color:var(--muted);margin-bottom:18px;font-size:1.05rem}
+    .play-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:12px 20px;border-radius:999px;
+      background:linear-gradient(90deg,var(--neon-b),var(--neon-a));
+      color:#071021;font-weight:700;text-decoration:none;
+      box-shadow:0 8px 30px rgba(155,108,255,0.12)
+    }
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--neon-a)}
+	.bttn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:50px 70px;border-radius:999px;
+      background:linear-gradient(90deg,var(--neon-b),var(--neon-a));
+      color:#071021;font-weight:700;text-decoration:none;
+      box-shadow:0 8px 30px rgba(155,108,255,0.12);
+	  font-size: 30px;
+	  font-weight: bold;
+    }
+
+    /* carousel */
+    .hero-right{margin-top:20px}
+    .carousel{
+      width:100%;max-width:520px;height:300px;background:var(--glass);
+      border-radius:12px;padding:12px;overflow:hidden;position:relative;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 10px 40px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.02)
+    }
+    .carousel img{
+      height:100%;width:auto;max-width:100%;
+      border-radius:10px;box-shadow:0 14px 40px rgba(9,14,22,0.6);
+      transition:opacity .25s,transform .3s
+    }
+    .carousel .caption{
+      position:absolute;left:12px;bottom:12px;
+      background:linear-gradient(90deg,rgba(0,0,0,0.6),rgba(0,0,0,0.2));
+      padding:8px 12px;border-radius:10px;font-weight:600;
+      color:#e6f7ff;font-size:.95rem;backdrop-filter:blur(6px)
+    }
+    .ctrl{
+      position:absolute;top:50%;transform:translateY(-50%);
+      width:40px;height:40px;border-radius:10px;
+      display:grid;place-items:center;
+      background:rgba(0,0,0,0.35);color:var(--neon-a);
+      cursor:pointer;border:1px solid rgba(255,255,255,0.03)
+    }
+    .ctrl.left{left:10px}.ctrl.right{right:10px}
+
+    /* steps */
+    .steps{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;margin-top:36px
+    }
+    .step{
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      border-radius:12px;padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 8px 22px rgba(2,6,23,0.6)
+    }
+    .step .icon{
+      width:54px;height:54px;border-radius:12px;margin:0 auto 12px;
+      display:grid;place-items:center;font-size:22px;
+      background:linear-gradient(90deg,var(--neon-b),var(--neon-a));
+      color:#071021
+    }
+    .step h4{margin:8px 0;font-size:1.05rem}
+    .step p{margin:0;color:var(--muted);font-size:.95rem}
+
+    /* video */
+    .video-wrap{margin-top:34px;display:flex;justify-content:center}
+    .video{
+      width:100%;max-width:980px;border-radius:12px;overflow:hidden;
+      box-shadow:0 14px 40px rgba(2,6,23,0.7);
+      border:1px solid rgba(255,255,255,0.03)
+    }
+    .video iframe{width:100%;height:520px;border:0;display:block}
+
+    /* CTA + footer */
+    .final-cta{margin:42px 0}
+    footer{
+      border-top:1px solid rgba(255,255,255,0.03);
+      padding:16px 0;margin-top:40px;
+      color:var(--muted);font-size:.9rem
+    }
+	textarea {
+    resize: none;
+	}
+	  .stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+	}
+	.stars input {
+    display: none;
+	}
+	.stars label {
+    font-size: 1.6rem;
+    color: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: color 0.2s;
+	}
+	.stars input:checked ~ label {
+    color: gold;
+	}
+	.stars label:hover,
+	.stars label:hover ~ label {
+    color: gold;
+	}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- nav -->
+  
+      <div class="nav-links">
+        <a href="#play">Play</a>
+        <a href="#steps">How to Play</a>
+        <a href="#video">Walkthrough</a>
+		<a href="#feedback">Feedback</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="play">
+      <div class="hero-left">
+        <h1>SIPAPASI</h1>
+        <p>Ready to jump? 🌴<br>
+		Explore sipapasi, a bright beach obby full of fun challenges and checkpoints.<br>
+		Make your way to the top and see how far you can go!</p>
+        <div class="play-row">
+          <a class="btn" href="https://www.roblox.com/games/75679509944326/" target="_blank" rel="noopener">▶ Play Now</a>
+          <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSexUdk13z9nXZJQh8KxabOoiERHMczniorntgqV8argpNW01w/viewform?usp=dialog">Give Feedback</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="carousel" aria-label="screenshots carousel">
+          <div class="ctrl left" id="prevBtn">‹</div>
+          <img id="carouselImage" src="" alt="screenshot">
+          <div class="caption" id="carouselCaption"></div>
+          <div class="ctrl right" id="nextBtn">›</div>
+        </div>
+		<div id="thumbContainer" style="display:flex;gap:8px;margin-top:8px;justify-content:center;flex-wrap:wrap"></div>
+
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section id="steps">
+      <h3 style="margin:32px 0 18px;font-size:1.5rem"></h3>
+      <div class="steps">
+        <div class="step">
+          <div class="icon">🏃‍♂️</div>
+          <h4>1 — Spawn & Sprint</h4>
+          <p>The player spawns directly at the Obby starting point.</p>    </div>    </div>    </div>
+        </div>
+        <div class="step">
+          <div class="icon">🕹</div>
+          <h4>2 — Controls</h4>
+          <p>Use the WASD keys to move and the spacebar to jump. </p>
+        </div>
+        <div class="step">
+          <div class="icon">✅</div>
+          <h4>3 — Checkpoint</h4>
+          <p>Complete obstacles — each checkpoint automatically saves your progress.</p>
+        </div>
+        <div class="step">
+          <div class="icon">⚠️</div>
+          <h4>4 — Obstacles</h4>
+          <p>Avoid various traps and obstacles along the course.</p>
+        </div>
+        <div class="step">
+          <div class="icon">🏁</div>
+          <h4>5 — Finish</h4>
+          <p>Reach the finish line to complete the Obby.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- video -->
+    <section id="video" class="video-wrap">
+      <div class="video">
+        <iframe src="vid.mp4" title="Walkthrough video" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- final CTA -->
+    <div class="final-cta">
+      <a class="bttn" href="https://www.roblox.com/games/75679509944326/" target="_blank" rel="noopener">▶ PLAY NOW!!!</a>
+	  
+	  
+	  
+	<section id="feedback" style="margin:60px 0;">
+	<h2 style="font-size:1.6rem;margin-bottom:16px;">Feedback</h2>
+	<p style="color:var(--muted);margin-bottom:24px;">
+    Got suggestions or thoughts about Sipapasi? We’d love to hear them!
+	</p>
+	<a class="bttn" href="https://docs.google.com/forms/d/e/1FAIpQLSexUdk13z9nXZJQh8KxabOoiERHMczniorntgqV8argpNW01w/viewform?usp=dialog" target="_blank" rel="noopener">
+    ✨ Give Feedback
+	</a>
+	</section>
+
+	  
+ 
+ 
+ 
+ 
+ 
+
+    <footer>
+      <p>© <span id="year"></span> sipapasi — Made by a.m.m. ✮⋆˙</p>
+    </footer>
+
+
+  <script>
+    (function(){
+      const images = [
+        {src:'1.png', caption:'1'},
+        {src:'2.jpeg', caption:'2'},
+        {src:'3.png', caption:'3'}
+      ];
+      let idx=0;
+      const main=document.getElementById('carouselImage');
+      const cap=document.getElementById('carouselCaption');
+      const prev=document.getElementById('prevBtn');
+      const next=document.getElementById('nextBtn');
+	  const thumbContainer = document.getElementById('thumbContainer');
+	  const thumbs = images.map((img, i) => {
+	  const tWrapper = document.createElement('div');
+	  tWrapper.style.textAlign = 'center';
+
+	  const t = document.createElement('img');
+	  t.src = img.src;             
+	  t.dataset.index = i;
+	  t.style.borderRadius = '8px';
+	  t.style.cursor = 'pointer';
+	  t.style.border = '2px solid rgba(255,255,255,0.03)';
+	  t.style.width = '120px';
+	  t.style.height = '80px';
+	  t.addEventListener('click', () => show(i));
+
+	  const caption = document.createElement('div');
+	  caption.textContent = 'Stage ' + (i + 1); // optional
+	  caption.style.fontSize = '0.8rem';
+	  caption.style.color = 'var(--muted)';
+	  caption.style.marginTop = '4px';
+
+	  tWrapper.appendChild(t);
+	  tWrapper.appendChild(caption);
+	  thumbContainer.appendChild(tWrapper);
+
+	  return t;
+	  });
+
+
+      function show(i){
+        idx=(i+images.length)%images.length;
+        main.style.opacity=0;
+        setTimeout(()=>{main.src=images[idx].src;cap.textContent=images[idx].caption;main.style.opacity=1},160);
+        thumbs.forEach(t=>t.style.outline='none');
+        if(thumbs[idx]) thumbs[idx].style.outline='2px solid rgba(255,255,255,0.08)';
+      }
+      prev.onclick=()=>show(idx-1);
+      next.onclick=()=>show(idx+1);
+      thumbs.forEach((t,i)=>t.onclick=()=>show(i));
+      show(0);
+      document.getElementById('year').textContent=new Date().getFullYear();
+    })();
+  </script>
+ 
+
+
+</body>
+</html>
+
